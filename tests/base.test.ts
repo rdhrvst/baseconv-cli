@@ -36,3 +36,11 @@ test('rejects invalid radices and digits', () => {
   assert.throws(() => formatInteger(10n, 37), BaseConversionError);
   assert.throws(() => groupDigits('ff', -1), BaseConversionError);
 });
+
+test('keeps output intact when grouping is disabled', () => {
+  assert.equal(convertInteger('65535', { from: 10, to: 2, group: 0 }), '1111111111111111');
+});
+
+test('leaves short output unchanged', () => {
+  assert.equal(groupDigits('ff', 8), 'ff');
+});
